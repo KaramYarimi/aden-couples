@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aden Couples — إكسسوارات وهدايا للأزواج</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Tajawal',sans-serif;background:#F5EDE4;color:#1C1C1C;direction:rtl}
+
+nav{background:#fff;border-bottom:.5px solid #EDE0D4;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100}
+.logo{font-size:20px;font-weight:700;color:#1C1C1C}.logo span{color:#C5A880}
+.nav-links{display:flex;gap:14px;align-items:center}
+.nav-links a{text-decoration:none;font-size:13px;color:#5F5E5A;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:#9E7B5A}
+.nav-ig{display:flex;align-items:center;gap:5px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none}
+
+.channel-bar{background:#25D366;padding:10px 20px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.channel-bar p{font-size:13px;color:#fff;font-weight:500}
+.btn-ch{background:#fff;color:#128C7E;border:none;padding:6px 16px;border-radius:20px;font-family:'Tajawal',sans-serif;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none}
+
+.hero{background:#1C1C1C;padding:52px 20px;text-align:center}
+.hero-tag{font-size:11px;font-weight:500;color:#1C1C1C;background:#C5A880;padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:14px}
+.hero h1{font-size:32px;font-weight:700;color:#F5EDE4;line-height:1.4;margin-bottom:12px}.hero h1 span{color:#C5A880}
+.hero p{font-size:14px;color:#B4B2A9;max-width:480px;margin:0 auto 24px;line-height:1.8}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-gold{background:#C5A880;color:#1C1C1C;border:none;padding:12px 26px;border-radius:8px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s}
+.btn-gold:hover{background:#9E7B5A;color:#fff}
+.btn-ol{background:transparent;color:#F5EDE4;border:1.5px solid #C5A880;padding:12px 26px;border-radius:8px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:500;text-decoration:none;display:inline-block;transition:all .2s}
+.btn-ol:hover{background:#C5A880;color:#1C1C1C}
+
+.feat{background:#EDE0D4;border-top:.5px solid #d4c4b8;border-bottom:.5px solid #d4c4b8;padding:16px 20px}
+.feat-inner{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;max-width:700px;margin:0 auto}
+.feat-item{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:#5F5E5A}
+
+/* Stats bar */
+.stats-bar{background:#fff;border-bottom:.5px solid #EDE0D4;padding:12px 20px}
+.stats-inner{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;max-width:700px;margin:0 auto}
+.stat{text-align:center}
+.stat-num{font-size:22px;font-weight:700;color:#1C1C1C}
+.stat-label{font-size:11px;color:#9E7B5A;font-weight:500}
+
+.section{padding:40px 20px;max-width:980px;margin:0 auto}
+.section-title{font-size:20px;font-weight:700;color:#1C1C1C;margin-bottom:4px}
+.section-sub{font-size:12px;color:#9E7B5A;margin-bottom:20px}
+
+/* Filters */
+.filter-wrap{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.filter-btn{padding:6px 14px;border-radius:20px;border:1px solid #EDE0D4;background:#fff;font-family:'Tajawal',sans-serif;font-size:12px;color:#5F5E5A;cursor:pointer;transition:all .2s}
+.filter-btn.active,.filter-btn:hover{background:#1C1C1C;color:#F5EDE4;border-color:#1C1C1C}
+.search-box{flex:1;min-width:160px;padding:7px 14px;border-radius:20px;border:1px solid #EDE0D4;background:#fff;font-family:'Tajawal',sans-serif;font-size:13px;outline:none;direction:rtl}
+.search-box:focus{border-color:#C5A880}
+
+/* Product grid */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.no-results{text-align:center;padding:40px;color:#888;font-size:14px;grid-column:1/-1}
+
+.product-card{background:#fff;border:.5px solid #EDE0D4;border-radius:12px;overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.product-card.out-of-stock{opacity:.7}
+
+.p-img{position:relative;width:100%;height:190px;overflow:hidden;background:#F5EDE4;display:flex;align-items:center;justify-content:center}
+.p-img img{width:100%;height:190px;object-fit:cover}
+.p-img .no-img{font-size:48px}
+.p-badge{position:absolute;top:8px;right:8px;font-size:9px;font-weight:700;padding:3px 8px;border-radius:20px;z-index:2}
+.badge-hot{background:#1C1C1C;color:#C5A880}
+.badge-new{background:#C4B8A0;color:#4a3c28}
+.badge-sale{background:#D4A0A0;color:#6b2d2d}
+
+/* Stock badge */
+.stock-badge{position:absolute;bottom:8px;right:8px;font-size:9px;font-weight:700;padding:3px 8px;border-radius:20px;z-index:2}
+
+.view-hint{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.5));color:#fff;font-size:11px;padding:16px 8px 7px;text-align:center;opacity:0;transition:opacity .2s}
+.product-card:hover .view-hint{opacity:1}
+
+.p-info{padding:12px}
+.p-num{font-size:10px;color:#B4B2A9;margin-bottom:2px}
+.p-name{font-size:13px;font-weight:700;color:#1C1C1C;margin-bottom:4px;line-height:1.4}
+.p-price{font-size:14px;font-weight:700;color:#9E7B5A;margin-bottom:8px}
+.p-stock-row{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.p-stock-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.p-stock-text{font-size:11px;font-weight:500}
+.p-footer{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.btn-detail{background:#1C1C1C;color:#C5A880;border:none;padding:6px 10px;border-radius:7px;font-family:'Tajawal',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:background .2s;flex:1}
+.btn-detail:hover{background:#333}
+.btn-wa-sm{background:#25D366;color:#fff;border:none;padding:6px 10px;border-radius:7px;font-family:'Tajawal',sans-serif;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:3px;transition:background .2s}
+.btn-wa-sm:hover{background:#128C7E}
+.btn-wa-sm.disabled{background:#ccc;cursor:default;pointer-events:none}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:660px;max-height:92vh;overflow-y:auto;position:relative;animation:mIn .22s ease}
+@keyframes mIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal-close{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:rgba(0,0,0,.8)}
+
+.m-slider{position:relative;width:100%;aspect-ratio:1/1;background:#F5EDE4;overflow:hidden;border-radius:16px 16px 0 0}
+.m-slider img{width:100%;height:100%;object-fit:contain;display:none;background:#F5EDE4}
+.m-slider img.active{display:block}
+.m-slider .no-img{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:80px}
+.m-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.45);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.m-nav:hover{background:rgba(0,0,0,.75)}
+.m-nav.prev{right:10px}.m-nav.next{left:10px}
+.m-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px}
+.m-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;transition:background .2s}
+.m-dot.active{background:#fff}
+.m-counter{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;padding:3px 9px;border-radius:20px}
+
+.m-thumbs{display:flex;gap:7px;padding:10px 14px 0;overflow-x:auto}
+.m-thumbs::-webkit-scrollbar{height:3px}
+.m-thumbs::-webkit-scrollbar-thumb{background:#EDE0D4;border-radius:4px}
+.m-thumb{width:56px;height:56px;border-radius:7px;object-fit:cover;cursor:pointer;border:2px solid transparent;flex-shrink:0;transition:border .2s}
+.m-thumb.active{border-color:#C5A880}
+
+.m-body{padding:16px 18px 22px}
+.m-num{font-size:10px;color:#B4B2A9;margin-bottom:4px}
+.m-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:8px}
+.m-name{font-size:19px;font-weight:700;color:#1C1C1C;margin-bottom:8px}
+.m-price{font-size:21px;font-weight:700;color:#9E7B5A;margin-bottom:10px}
+.m-stock-row{display:flex;align-items:center;gap:7px;margin-bottom:14px;padding:10px 14px;border-radius:8px}
+.m-stock-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.m-stock-text{font-size:13px;font-weight:700}
+.m-desc{font-size:13px;color:#5F5E5A;line-height:1.8;margin-bottom:18px;border-top:.5px solid #EDE0D4;padding-top:12px}
+.m-btns{display:flex;gap:9px;flex-wrap:wrap}
+.btn-wa-modal{flex:1;background:#25D366;color:#fff;border:none;padding:12px 18px;border-radius:9px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .2s}
+.btn-wa-modal:hover{background:#128C7E}
+.btn-wa-modal.disabled{background:#ccc;cursor:default;pointer-events:none}
+.btn-ig-modal{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border:none;padding:12px 18px;border-radius:9px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:7px;transition:opacity .2s}
+.btn-ig-modal:hover{opacity:.85}
+
+.ig-section{background:#1C1C1C;padding:40px 20px;text-align:center}
+.ig-section h2{font-size:20px;font-weight:700;color:#F5EDE4;margin-bottom:7px}
+.ig-section p{font-size:13px;color:#B4B2A9;margin-bottom:20px}
+.btn-ig{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;padding:12px 28px;border-radius:9px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;text-decoration:none}
+
+.contact-section{background:#2E2E2E;padding:40px 20px;text-align:center}
+.contact-section h2{font-size:20px;font-weight:700;color:#F5EDE4;margin-bottom:7px}
+.contact-section p{font-size:13px;color:#C5A880;margin-bottom:22px}
+.contact-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-wa{background:#25D366;color:#fff;border:none;padding:12px 24px;border-radius:9px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none;transition:background .2s}
+.btn-wa:hover{background:#128C7E}
+.btn-ch2{background:transparent;color:#25D366;border:1.5px solid #25D366;padding:12px 24px;border-radius:9px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px;text-decoration:none;transition:all .2s}
+.btn-ch2:hover{background:#25D366;color:#fff}
+
+footer{background:#1C1C1C;color:#888;text-align:center;padding:18px;font-size:12px}
+footer a{color:#C5A880;text-decoration:none}
+
+.floating{position:fixed;bottom:22px;left:22px;background:#25D366;color:#fff;padding:10px 16px;border-radius:28px;display:flex;align-items:center;gap:7px;font-family:'Tajawal',sans-serif;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(37,211,102,.4);text-decoration:none;z-index:200;transition:transform .2s}
+.floating:hover{transform:scale(1.05)}
+
+@media(max-width:600px){
+  .hero h1{font-size:24px}
+  .nav-links{gap:8px}.nav-links a{font-size:11px}
+  .products-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .feat-inner{gap:14px}
+  .floating span{display:none}.floating{padding:12px;border-radius:50%}
+  .stats-inner{gap:18px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-links">
+    <a href="#">الرئيسية</a>
+    <a href="#products">المنتجات</a>
+    <a href="#contact">تواصل</a>
+    <a href="https://www.instagram.com/aden_couples/" class="nav-ig" target="_blank">📸 aden_couples</a>
+  </div>
+  <div class="logo">Aden <span>Couples</span></div>
+</nav>
+
+<div class="channel-bar">
+  <p>📢 انضم لقناتنا واحصل على أول عروضنا الحصرية!</p>
+  <a href="https://whatsapp.com/channel/0029VbDS6hyD38CZvBMLe82S" class="btn-ch" target="_blank">📢 انضم للقناة</a>
+</div>
+
+<section class="hero">
+  <div class="hero-tag">✨ إكسسوارات وهدايا للأزواج</div>
+  <h1>هدية تُعبّر عن<br><span>كل المشاعر</span></h1>
+  <p>إكسسوارات راقية وهدايا مميزة لكل مناسبة — بأسعار تناسبك</p>
+  <div class="hero-btns">
+    <a href="#products" class="btn-gold">تسوّق الآن</a>
+    <a href="https://wa.me/967773078680" class="btn-ol" target="_blank">📲 واتساب</a>
+  </div>
+</section>
+
+<div class="feat">
+  <div class="feat-inner">
+    <div class="feat-item">🚚 توصيل سريع</div>
+    <div class="feat-item">🎁 تغليف مجاني</div>
+    <div class="feat-item">💬 دعم واتساب</div>
+    <div class="feat-item">✅ جودة مضمونة</div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num" id="statTotal">0</div><div class="stat-label">منتج متاح</div></div>
+    <div class="stat"><div class="stat-num" id="statCats">4</div><div class="stat-label">تصنيف</div></div>
+    <div class="stat"><div class="stat-num" id="statLow">0</div><div class="stat-label">كمية محدودة</div></div>
+    <div class="stat"><div class="stat-num" id="statOut">0</div><div class="stat-label">نفذ المخزون</div></div>
+  </div>
+</div>
+
+<section class="section" id="products">
+  <div class="section-title">جميع المنتجات</div>
+  <div class="section-sub">اضغط على أي منتج لعرض التفاصيل الكاملة</div>
+
+  <div class="filter-wrap">
+    <button class="filter-btn active" onclick="setFilter('all',this)">الكل</button>
+    <button class="filter-btn" onclick="setFilter('bracelets',this)">أساور وسلاسل</button>
+    <button class="filter-btn" onclick="setFilter('rings',this)">خواتم</button>
+    <button class="filter-btn" onclick="setFilter('necklaces',this)">قلادات</button>
+    <button class="filter-btn" onclick="setFilter('accessories',this)">إكسسوارات</button>
+    <button class="filter-btn" onclick="setFilter('available',this)">✅ متوفر فقط</button>
+    <input class="search-box" type="text" placeholder="🔍 ابحث عن منتج..." oninput="searchProducts(this.value)" id="searchInput">
+  </div>
+
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<section class="ig-section">
+  <h2>تابعنا على إنستغرام 📸</h2>
+  <p>شوف أحدث منتجاتنا وعروضنا اليومية</p>
+  <a href="https://www.instagram.com/aden_couples/" class="btn-ig" target="_blank">📸 @aden_couples</a>
+</section>
+
+<section class="contact-section" id="contact">
+  <h2>تواصل معنا 📲</h2>
+  <p>اطلب مباشرة أو انضم لقناتنا لتصلك العروض أولاً</p>
+  <div class="contact-btns">
+    <a href="https://wa.me/967773078680?text=مرحبا، أريد الطلب من متجر Aden Couples" class="btn-wa" target="_blank">💬 اطلب عبر واتساب</a>
+    <a href="https://whatsapp.com/channel/0029VbDS6hyD38CZvBMLe82S" class="btn-ch2" target="_blank">📢 انضم للقناة</a>
+  </div>
+</section>
+
+<footer>
+  <p>جميع الحقوق محفوظة © 2025 — <span style="color:#C5A880">Aden Couples</span> | <a href="https://www.instagram.com/aden_couples/" target="_blank">📸 @aden_couples</a></p>
+</footer>
+
+<a href="https://whatsapp.com/channel/0029VbDS6hyD38CZvBMLe82S" class="floating" target="_blank">📢 <span>انضم للقناة</span></a>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeOut(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="m-slider" id="mSlider"></div>
+    <div class="m-thumbs" id="mThumbs"></div>
+    <div class="m-body">
+      <div class="m-num" id="mNum"></div>
+      <div id="mBadge" class="m-badge"></div>
+      <div class="m-name" id="mName"></div>
+      <div class="m-price" id="mPrice"></div>
+      <div class="m-stock-row" id="mStockRow">
+        <div class="m-stock-dot" id="mStockDot"></div>
+        <div class="m-stock-text" id="mStockText"></div>
+      </div>
+      <div class="m-desc" id="mDesc"></div>
+      <div class="m-btns">
+        <a id="mWaBtn" href="#" class="btn-wa-modal" target="_blank">📲 اطلب الآن عبر واتساب</a>
+        <a href="https://www.instagram.com/aden_couples/" class="btn-ig-modal" target="_blank">📸 إنستغرام</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PRODUCTS = [
+  {
+    num: 1, name: "إسورة ثنائي بتفاصيل مغناطيسية", cat: "bracelets",
+    price: "4900 ر", stock: 5,
+    statusText: "متوفر — 5 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_01.jpg", imgs: ["product_01.Webp"]
+  },
+  {
+    num: 2, name: "2 قطعة سوار ديكور القلب", cat: "bracelets",
+    price: "6740 ر", stock: 4,
+    statusText: "متوفر — 4 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_02.webp", imgs: ["product_02.webp"]
+  },
+  {
+    num: 3, name: "سوار زوجين بشريط تعليقة قلب 2 قطع", cat: "bracelets",
+    price: "4400 ر", stock: 5,
+    statusText: "متوفر — 5 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_03.webp", imgs: ["product_03.jpg"]
+  },
+  {
+    num: 4, name: "إسورة ثنائي بتعليقة فراشة", cat: "bracelets",
+    price: "4400 ر", stock: 2,
+    statusText: "كمية محدودة — 2 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_04.webp", imgs: ["product_04.jpg"]
+  },
+  {
+    num: 5, name: "سوار زوج بشخصية رسوم كارتون و بتعليقة قلب 2 قطع", cat: "bracelets",
+    price: "9080 ر", stock: 1,
+    statusText: "كمية محدودة — 1 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_05.webp", imgs: ["product_05.jpg"]
+  },
+  {
+    num: 6, name: "سوار زوج مستدير مع بتعليقة قلب 2 قطع", cat: "bracelets",
+    price: "4400 ر", stock: 0,
+    statusText: "نفذ المخزون", statusKey: "out",
+    statusBg: "#D4A0A0", statusColor: "#6b2d2d",
+    img: "product_06.jpg", imgs: ["product_06.jpg"]
+  },
+  {
+    num: 7, name: "إسورة مزينة بعلامة إنفينيتي", cat: "bracelets",
+    price: "5180 ر", stock: 9,
+    statusText: "متوفر — 9 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_07.webp", imgs: ["product_07.jpg"]
+  },
+  {
+    num: 8, name: "سوار بتعليقة قمر ونجوم", cat: "bracelets",
+    price: "4900 ر", stock: 3,
+    statusText: "متوفر — 3 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_08.webp", imgs: ["product_08.jpg"]
+  },
+  {
+    num: 9, name: "سوار زوج يضئ في الظلام جبل و بديكور دائري 2 قطع", cat: "bracelets",
+    price: "5960 ر", stock: 3,
+    statusText: "متوفر — 3 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_09.webp", imgs: ["product_09.jpg"]
+  },
+  {
+    num: 10, name: "سوار زوج يد حلية", cat: "bracelets",
+    price: "8300 ر", stock: 3,
+    statusText: "متوفر — 3 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_10.webp", imgs: ["product_10.jpg"]
+  },
+  {
+    num: 11, name: "سوار شمس و قمر تفاصيل", cat: "bracelets",
+    price: "5180 ر", stock: 2,
+    statusText: "كمية محدودة — 2 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_11.webp", imgs: ["product_11.webp"]
+  },
+  {
+    num: 12, name: "سوار زوج إيماءة حلية", cat: "bracelets",
+    price: "5180 ر", stock: 5,
+    statusText: "متوفر — 5 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_12.webp", imgs: ["product_12.jpg"]
+  },
+  {
+    num: 13, name: "إسورة حبل", cat: "bracelets",
+    price: "8300 ر", stock: 3,
+    statusText: "متوفر — 3 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_13.webp", imgs: ["product_13.jpg"]
+  },
+  {
+    num: 14, name: "سوار زوجين خيط مزخرف بأصفاد قطعتين", cat: "bracelets",
+    price: "6740 ر", stock: 6,
+    statusText: "متوفر — 6 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_14.webp", imgs: ["product_14.jpg"]
+  },
+  {
+    num: 15, name: "سوار زوج قط رسوم كارتون حلية", cat: "bracelets",
+    price: "4400 ر", stock: 6,
+    statusText: "متوفر — 6 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_15.webp", imgs: ["product_15.jpg"]
+  },
+  {
+    num: 16, name: "قلادة بتعليقة هندسية رجالي - 7 قطع", cat: "necklaces",
+    price: "1300 ر", stock: 11,
+    statusText: "متوفر — 11 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_16.webp", imgs: ["product_16.jpg"]
+  },
+  {
+    num: 17, name: "2 قطع زوج بتعليقة قلب سوار", cat: "bracelets",
+    price: "7520 ر", stock: 1,
+    statusText: "كمية محدودة — 1 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_17.webp", imgs: ["product_17.jpg"]
+  },
+  {
+    num: 18, name: "قلادة بتعليقة قط زوجين", cat: "necklaces",
+    price: "4400 ر", stock: 0,
+    statusText: "نفذ المخزون", statusKey: "out",
+    statusBg: "#D4A0A0", statusColor: "#6b2d2d",
+    img: "product_18.jpg", imgs: ["product_18.jpg"]
+  },
+  {
+    num: 19, name: "اسواره قلب ستانلس ستيل سلسله", cat: "bracelets",
+    price: "8300 ر", stock: 1,
+    statusText: "كمية محدودة — 1 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_19.jpg", imgs: ["product_19.jpg"]
+  },
+  {
+    num: 20, name: "سلس قلب مغناطيسي", cat: "bracelets",
+    price: "7520 ر", stock: 0,
+    statusText: "نفذ المخزون", statusKey: "out",
+    statusBg: "#D4A0A0", statusColor: "#6b2d2d",
+    img: "product_20.jpg", imgs: ["product_20.jpg"]
+  },
+  {
+    num: 21, name: "سلس يدات كابلز(ذهبي -فضي)", cat: "bracelets",
+    price: "4790 ر", stock: 2,
+    statusText: "كمية محدودة — 2 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_21.jpg", imgs: ["product_21.jpg"]
+  },
+  {
+    num: 22, name: "سلاسل العبق", cat: "bracelets",
+    price: "4400 ر", stock: 0,
+    statusText: "نفذ المخزون", statusKey: "out",
+    statusBg: "#D4A0A0", statusColor: "#6b2d2d",
+    img: "product_22.jpg", imgs: ["product_22.jpg"]
+  },
+  {
+    num: 23, name: "اسواره لويس فيثون", cat: "bracelets",
+    price: "5960 ر", stock: 7,
+    statusText: "متوفر — 7 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_23.jpg", imgs: ["product_23.jpg"]
+  },
+  {
+    num: 24, name: "اسواره بعباره love", cat: "bracelets",
+    price: "3620 ر", stock: 7,
+    statusText: "متوفر — 7 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_24.jpg", imgs: ["product_24.jpg"]
+  },
+  {
+    num: 25, name: "اساوره بطه", cat: "bracelets",
+    price: "3620 ر", stock: 2,
+    statusText: "كمية محدودة — 2 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_25.jpg", imgs: ["product_25.jpg"]
+  },
+  {
+    num: 26, name: "قلادة سحابه", cat: "necklaces",
+    price: "5180 ر", stock: 7,
+    statusText: "متوفر — 7 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_26.jpg", imgs: ["product_26.jpg"]
+  },
+  {
+    num: 27, name: "خاتم زوج مغناطيسي قلب", cat: "rings",
+    price: "5180 ر", stock: 5,
+    statusText: "متوفر — 5 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_27.jpg", imgs: ["product_27.jpg"]
+  },
+  {
+    num: 28, name: "قلادة قمر وشمس", cat: "necklaces",
+    price: "2840 ر", stock: 10,
+    statusText: "متوفر — 10 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_28.jpg", imgs: ["product_28.jpg"]
+  },
+  {
+    num: 29, name: "اسواره زخرفه قلب مغناطيسي", cat: "bracelets",
+    price: "5180 ر", stock: 0,
+    statusText: "نفذ المخزون", statusKey: "out",
+    statusBg: "#D4A0A0", statusColor: "#6b2d2d",
+    img: "product_29.jpg", imgs: ["product_29.jpg"]
+  },
+  {
+    num: 30, name: "سواره لون كحلي", cat: "bracelets",
+    price: "4400 ر", stock: 6,
+    statusText: "متوفر — 6 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_30.jpg", imgs: ["product_30.jpg"]
+  },
+  {
+    num: 31, name: "كفر ايفون 11 كابلز", cat: "accessories",
+    price: "6740 ر", stock: 1,
+    statusText: "كمية محدودة — 1 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_31.jpg", imgs: ["product_31.jpg"]
+  },
+  {
+    num: 32, name: "كفر ايفون 13 بروماكس", cat: "accessories",
+    price: "7520 ر", stock: 0,
+    statusText: "نفذ المخزون", statusKey: "out",
+    statusBg: "#D4A0A0", statusColor: "#6b2d2d",
+    img: "product_32.jpg", imgs: ["product_32.jpg"]
+  },
+  {
+    num: 33, name: "خاتم handshug", cat: "rings",
+    price: "5780 ر", stock: 4,
+    statusText: "متوفر — 4 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_33.jpg", imgs: ["product_33.jpg"]
+  },
+  {
+    num: 34, name: "خاتم برسمة قلب", cat: "rings",
+    price: "5780 ر", stock: 3,
+    statusText: "متوفر — 3 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_34.jpg", imgs: ["product_34.jpg"]
+  },
+  {
+    num: 35, name: "خاتم التخرج", cat: "rings",
+    price: "5180 ر", stock: 4,
+    statusText: "متوفر — 4 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_35.jpg", imgs: ["product_35.jpg"]
+  },
+  {
+    num: 36, name: "اسواره كابلز برسمة قلب", cat: "bracelets",
+    price: "5960 ر", stock: 1,
+    statusText: "كمية محدودة — 1 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_36.jpg", imgs: ["product_36.jpg"]
+  },
+  {
+    num: 37, name: "اسواره ع ع ح ن اسود-فضي", cat: "bracelets",
+    price: "3776 ر", stock: 6,
+    statusText: "متوفر — 6 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_37.jpg", imgs: ["product_37.jpg"]
+  },
+  {
+    num: 38, name: "اسواره جلد ع ع ح ن", cat: "bracelets",
+    price: "3776 ر", stock: 8,
+    statusText: "متوفر — 8 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_38.jpg", imgs: ["product_38.jpg"]
+  },
+  {
+    num: 39, name: "اسواره استيل ع ع ح ن0", cat: "bracelets",
+    price: "4244 ر", stock: 4,
+    statusText: "متوفر — 4 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_39.jpg", imgs: ["product_39.jpg"]
+  },
+  {
+    num: 40, name: "اسواره اسود صغيره ع ع ح ن", cat: "bracelets",
+    price: "3776 ر", stock: 5,
+    statusText: "متوفر — 5 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_40.jpg", imgs: ["product_40.jpg"]
+  },
+  {
+    num: 41, name: "سلس العبق ع ع ح ن", cat: "bracelets",
+    price: "5336 ر", stock: 4,
+    statusText: "متوفر — 4 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_41.jpg", imgs: ["product_41.jpg"]
+  },
+  {
+    num: 42, name: "خواتم ع ع ح ن", cat: "rings",
+    price: "2762 ر", stock: 3,
+    statusText: "متوفر — 3 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_42.jpg", imgs: ["product_42.jpg"]
+  },
+  {
+    num: 43, name: "سوار زوج يضيء في الظلام مفتاح وقفل", cat: "bracelets",
+    price: "5960 ر", stock: 3,
+    statusText: "متوفر — 3 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_43.jpg", imgs: ["product_43.jpg"]
+  },
+  {
+    num: 44, name: "طقم خاتم batman", cat: "rings",
+    price: "5780 ر", stock: 2,
+    statusText: "كمية محدودة — 2 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_44.jpg", imgs: ["product_44.jpg"]
+  },
+  {
+    num: 45, name: "طقم خواتم شمس وقمر", cat: "rings",
+    price: "4900 ر", stock: 4,
+    statusText: "متوفر — 4 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_45.jpg", imgs: ["product_45.jpg"]
+  },
+  {
+    num: 46, name: "طقم خواتم شكل قلب", cat: "rings",
+    price: "6660 ر", stock: 3,
+    statusText: "متوفر — 3 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_46.jpg", imgs: ["product_46.jpg"]
+  },
+  {
+    num: 47, name: "طقم خواتم شمس وقمر نحيف", cat: "rings",
+    price: "6660 ر", stock: 4,
+    statusText: "متوفر — 4 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_47.jpg", imgs: ["product_47.jpg"]
+  },
+  {
+    num: 48, name: "طقم خواتم قلب مزودج", cat: "rings",
+    price: "5780 ر", stock: 3,
+    statusText: "متوفر — 3 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_48.jpg", imgs: ["product_48.jpg"]
+  },
+  {
+    num: 49, name: "طقم خواتم حجر الراين", cat: "rings",
+    price: "4900 ر", stock: 5,
+    statusText: "متوفر — 5 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_49.jpg", imgs: ["product_49.jpg"]
+  },
+  {
+    num: 50, name: "طقم خواتم الموضة", cat: "rings",
+    price: "7540 ر", stock: 11,
+    statusText: "متوفر — 11 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_50.jpg", imgs: ["product_50.jpg"]
+  },
+  {
+    num: 51, name: "خاتم قلب اسود", cat: "rings",
+    price: "4900 ر", stock: 2,
+    statusText: "كمية محدودة — 2 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_51.jpg", imgs: ["product_51.jpg"]
+  },
+  {
+    num: 52, name: "خاتم رجالي", cat: "rings",
+    price: "4900 ر", stock: 2,
+    statusText: "كمية محدودة — 2 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_52.jpg", imgs: ["product_52.jpg"]
+  },
+  {
+    num: 53, name: "اساور كابلز شكل U", cat: "bracelets",
+    price: "6660 ر", stock: 1,
+    statusText: "كمية محدودة — 1 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_53.jpg", imgs: ["product_53.jpg"]
+  },
+  {
+    num: 54, name: "اسواره كابلز شكل شجرة", cat: "bracelets",
+    price: "5780 ر", stock: 4,
+    statusText: "متوفر — 4 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_54.jpg", imgs: ["product_54.jpg"]
+  },
+  {
+    num: 55, name: "اسواره كابلز سلسله قلب مغناطيسي فضي", cat: "bracelets",
+    price: "7540 ر", stock: 5,
+    statusText: "متوفر — 5 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_55.jpg", imgs: ["product_55.jpg"]
+  },
+  {
+    num: 56, name: "اسواره كابلز سلسلة فضيء", cat: "bracelets",
+    price: "5780 ر", stock: 2,
+    statusText: "كمية محدودة — 2 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_56.jpg", imgs: ["product_56.jpg"]
+  },
+  {
+    num: 57, name: "سوار  كاجول", cat: "bracelets",
+    price: "7540 ر", stock: 3,
+    statusText: "متوفر — 3 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_57.jpg", imgs: ["product_57.jpg"]
+  },
+  {
+    num: 58, name: "سوار رولكس", cat: "bracelets",
+    price: "12820 ر", stock: 3,
+    statusText: "متوفر — 3 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_58.jpg", imgs: ["product_58.jpg"]
+  },
+  {
+    num: 59, name: "سوار سلسلة اسود", cat: "bracelets",
+    price: "5780 ر", stock: 3,
+    statusText: "متوفر — 3 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_59.jpg", imgs: ["product_59.jpg"]
+  },
+  {
+    num: 60, name: "سوار بديكور معقود", cat: "bracelets",
+    price: "5780 ر", stock: 4,
+    statusText: "متوفر — 4 قطع", statusKey: "in",
+    statusBg: "#A8C4A8", statusColor: "#1a4a1a",
+    img: "product_60.jpg", imgs: ["product_60.jpg"]
+  },
+  {
+    num: 61, name: "اسواره كابلز شكل عنكبوت وقلب مغناطيسي", cat: "bracelets",
+    price: "7540 ر", stock: 1,
+    statusText: "كمية محدودة — 1 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_61.jpg", imgs: ["product_61.jpg"]
+  },
+  {
+    num: 62, name: "اسوارة ديل الحوث", cat: "bracelets",
+    price: "5780 ر", stock: 0,
+    statusText: "نفذ المخزون", statusKey: "out",
+    statusBg: "#D4A0A0", statusColor: "#6b2d2d",
+    img: "product_62.jpg", imgs: ["product_62.jpg"]
+  },
+  {
+    num: 63, name: "سوار سلسله معدنيه", cat: "bracelets",
+    price: "6660 ر", stock: 2,
+    statusText: "كمية محدودة — 2 قطع", statusKey: "low",
+    statusBg: "#FFE4A0", statusColor: "#7a5200",
+    img: "product_63.jpg", imgs: ["product_63.jpg"]
+  },
+  {
+    num: 64, name: "nan", cat: "other",
+    price: "تواصل معنا", stock: 0,
+    statusText: "نفذ المخزون", statusKey: "out",
+    statusBg: "#D4A0A0", statusColor: "#6b2d2d",
+    img: "product_64.jpg", imgs: ["product_64.jpg"]
+  }
+];
+
+const CAT_LABELS = {
+  bracelets: 'أساور وسلاسل', rings: 'خواتم',
+  necklaces: 'قلادات', accessories: 'إكسسوارات', other: 'أخرى'
+};
+
+let currentFilter = 'all';
+let currentSearch = '';
+let mImgs = [], mIdx = 0;
+
+function getFiltered() {
+  return PRODUCTS.filter(p => {
+    const catOk = currentFilter === 'all' ? true
+      : currentFilter === 'available' ? p.stock > 0
+      : p.cat === currentFilter;
+    const q = currentSearch.trim();
+    const searchOk = !q || p.name.includes(q) || String(p.num).includes(q);
+    return catOk && searchOk;
+  });
+}
+
+function renderGrid() {
+  const grid = document.getElementById('productsGrid');
+  const filtered = getFiltered();
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="no-results">🔍 لا توجد منتجات مطابقة</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(p => {
+    const isOut = p.statusKey === 'out';
+    const isLow = p.statusKey === 'low';
+    const badge = isOut ? '' : isLow ? '<span class="p-badge badge-sale">كمية محدودة</span>' : '';
+    const imgHtml = `<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+      + `<div class="no-img" style="display:none">🛍️</div>`;
+    return `
+    <div class="product-card ${isOut?'out-of-stock':''}" onclick="openModal(${p.num})">
+      <div class="p-img">
+        ${badge}
+        ${imgHtml}
+        <div class="stock-badge" style="background:${p.statusBg};color:${p.statusColor}">${isOut?'🔴 نفذ':isLow?'🟡 محدود':'🟢 متوفر'}</div>
+        <div class="view-hint">👆 اضغط للتفاصيل</div>
+      </div>
+      <div class="p-info">
+        <div class="p-num">#${p.num} · ${CAT_LABELS[p.cat]||p.cat}</div>
+        <div class="p-name">${p.name}</div>
+        <div class="p-price">${p.price}</div>
+        <div class="p-stock-row">
+          <div class="p-stock-dot" style="background:${p.statusKey==='out'?'#D4A0A0':p.statusKey==='low'?'#F0C060':'#A8C4A8'}"></div>
+          <div class="p-stock-text" style="color:${p.statusColor}">${p.statusText}</div>
+        </div>
+        <div class="p-footer">
+          <button class="btn-detail" onclick="event.stopPropagation();openModal(${p.num})">التفاصيل</button>
+          <a href="https://wa.me/967773078680?text=أريد الطلب: ${encodeURIComponent(p.name)}" 
+             class="btn-wa-sm ${isOut?'disabled':''}" target="_blank" onclick="event.stopPropagation()">📲</a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Update stats
+  const all = PRODUCTS;
+  document.getElementById('statTotal').textContent = all.filter(p=>p.stock>0).length;
+  document.getElementById('statLow').textContent = all.filter(p=>p.statusKey==='low').length;
+  document.getElementById('statOut').textContent = all.filter(p=>p.statusKey==='out').length;
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('searchInput').value = '';
+  currentSearch = '';
+  renderGrid();
+}
+
+function searchProducts(q) {
+  currentSearch = q;
+  renderGrid();
+}
+
+// تحميل صور المنتج تلقائياً — الصورة الأساسية أولاً، ثم a, b, c, d, e
+function getProductImgs(num) {
+  const pad = String(num).padStart(2,'0');
+  // نبدأ بالصورة الأساسية (product_01.jpg) ثم الإضافية (product_01a.jpg...)
+  return [
+    `product_${pad}.jpg`,
+    `product_${pad}.Webp`,
+    `product_${pad}.webp`,
+    ...['a','b','c','d','e'].map(l => `product_${pad}${l}.jpg`)
+  ];
+}
+
+function openModal(num) {
+  const p = PRODUCTS.find(x=>x.num===num);
+  if (!p) return;
+
+  document.getElementById('mNum').textContent = '#' + p.num + ' · ' + (CAT_LABELS[p.cat]||p.cat);
+
+  const badge = document.getElementById('mBadge');
+  if (p.statusKey==='low') {
+    badge.textContent='🟡 كمية محدودة'; badge.className='m-badge badge-sale'; badge.style.display='inline-block';
+  } else if (p.statusKey==='out') {
+    badge.textContent='🔴 نفذ المخزون'; badge.className='m-badge'; badge.style.cssText='background:#D4A0A0;color:#6b2d2d;display:inline-block';
+  } else { badge.style.display='none'; }
+
+  document.getElementById('mName').textContent = p.name;
+  document.getElementById('mPrice').textContent = p.price;
+
+  const sr = document.getElementById('mStockRow');
+  sr.style.background = p.statusBg;
+  document.getElementById('mStockDot').style.background = p.statusKey==='out'?'#c0392b':p.statusKey==='low'?'#e67e22':'#27ae60';
+  document.getElementById('mStockText').style.color = p.statusColor;
+  document.getElementById('mStockText').textContent = p.statusText;
+
+  document.getElementById('mDesc').textContent =
+    `${p.name} — متوفر في عدن/المنصورة · كالتكس مول · الدور الثالث بسطة روز. للطلب تواصل معنا عبر واتساب أو إنستغرام.`;
+
+  const waBtn = document.getElementById('mWaBtn');
+  if (p.statusKey==='out') {
+    waBtn.className='btn-wa-modal disabled'; waBtn.textContent='🔴 نفذ المخزون';
+  } else {
+    waBtn.className='btn-wa-modal';
+    waBtn.textContent='📲 اطلب الآن عبر واتساب';
+    waBtn.href=`https://wa.me/967773078680?text=أريد الطلب: ${encodeURIComponent(p.name)}`;
+  }
+
+  const allImgs = getProductImgs(p.num);
+  buildMSlider(allImgs);
+  buildMThumbs(allImgs);
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function buildMSlider(imgs) {
+  const s = document.getElementById('mSlider');
+  mImgs = []; mIdx = 0;
+  s.innerHTML = '<div class="no-img" id="mNoImg">🛍️</div>';
+
+  let loaded = [];
+  let pending = imgs.length;
+
+  imgs.forEach((src, i) => {
+    const tst = new Image();
+    tst.onload = () => {
+      loaded.push({src, i});
+      pending--;
+      if (pending === 0) finishSlider(loaded.sort((a,b)=>a.i-b.i).map(x=>x.src));
+    };
+    tst.onerror = () => {
+      pending--;
+      if (pending === 0) finishSlider(loaded.sort((a,b)=>a.i-b.i).map(x=>x.src));
+    };
+    tst.src = src;
+  });
+
+  // fallback timeout
+  setTimeout(() => {
+    if (document.getElementById('mNoImg') && loaded.length > 0)
+      finishSlider(loaded.sort((a,b)=>a.i-b.i).map(x=>x.src));
+  }, 3000);
+}
+
+function finishSlider(validImgs) {
+  const s = document.getElementById('mSlider');
+  mImgs = validImgs; mIdx = 0;
+  if (!validImgs.length) {
+    s.innerHTML='<div class="no-img">🛍️</div>';
+    document.getElementById('mThumbs').innerHTML='';
+    return;
+  }
+  let html = validImgs.map((src,i)=>
+    `<img src="${src}" class="${i===0?'active':''}" alt="">`
+  ).join('');
+  if (validImgs.length>1) {
+    html += `<button class="m-nav prev" onclick="slideM(-1)">‹</button>
+              <button class="m-nav next" onclick="slideM(1)">›</button>
+              <div class="m-dots">${validImgs.map((_,i)=>`<div class="m-dot ${i===0?'active':''}" onclick="goM(${i})"></div>`).join('')}</div>
+              <div class="m-counter" id="mCounter">1 / ${validImgs.length}</div>`;
+  }
+  s.innerHTML = html;
+  // rebuild thumbs too
+  buildMThumbsFromLoaded(validImgs);
+}
+
+function buildMThumbs(imgs) {
+  // thumbnails built after images load in finishSlider
+}
+
+function buildMThumbsFromLoaded(validImgs) {
+  const t = document.getElementById('mThumbs');
+  if (validImgs.length<=1){t.innerHTML='';return;}
+  t.innerHTML = validImgs.map((src,i)=>
+    `<img src="${src}" class="m-thumb ${i===0?'active':''}" onclick="goM(${i})">`
+  ).join('');
+}
+
+function slideM(dir) {
+  const imgs = document.querySelectorAll('#mSlider img');
+  if (!imgs.length) return;
+  imgs[mIdx].classList.remove('active');
+  updMDot(mIdx,false); updMThumb(mIdx,false);
+  mIdx=(mIdx+dir+imgs.length)%imgs.length;
+  imgs[mIdx].classList.add('active');
+  updMDot(mIdx,true); updMThumb(mIdx,true);
+  const c=document.getElementById('mCounter');
+  if(c) c.textContent=`${mIdx+1} / ${imgs.length}`;
+}
+function goM(i) {
+  const imgs=document.querySelectorAll('#mSlider img');
+  if(!imgs.length)return;
+  imgs[mIdx].classList.remove('active'); updMDot(mIdx,false); updMThumb(mIdx,false);
+  mIdx=i; imgs[mIdx].classList.add('active'); updMDot(mIdx,true); updMThumb(mIdx,true);
+  const c=document.getElementById('mCounter');
+  if(c) c.textContent=`${mIdx+1} / ${imgs.length}`;
+}
+function updMDot(i,a){const d=document.querySelectorAll('.m-dot');if(d[i])d[i].classList.toggle('active',a)}
+function updMThumb(i,a){const t=document.querySelectorAll('.m-thumb');if(t[i])t[i].classList.toggle('active',a)}
+
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+function closeOut(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+
+renderGrid();
+</script>
+</body>
+</html>
